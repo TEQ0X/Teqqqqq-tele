@@ -1,0 +1,18 @@
+TEQ BOT — TELEGRAM BUTTON STYLE UPDATE
+
+This update applies native Telegram Bot API button styles throughout the bot:
+- primary (blue): navigation, menus, tools, account and information actions
+- success (green): confirm, verify, continue, create, unlock, inject, claim, save,
+  approve, redeem, import, assign and other positive actions
+- danger (red): delete, remove, cancel, abort, sign out, logout, ban and revoke
+
+The shared teq_button_styles.py module styles both InlineKeyboardButton and
+KeyboardButton objects automatically, so the existing callback_data, URLs,
+button order and handlers remain unchanged.
+
+Railway dependency requirement:
+  pyTelegramBotAPI>=4.38.0
+
+Telegram clients must support Bot API 9.4 button styles to display the colors.
+Older clients may show the same buttons without color. Telegram provides only
+three native styles; arbitrary custom hex colors are not supported.

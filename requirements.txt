@@ -1,8 +1,0 @@
-pyTelegramBotAPI
-flask
-waitress
-requests
-pycryptodome
-brotli
-urllib3
-aiohttp

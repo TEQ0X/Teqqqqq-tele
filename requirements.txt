@@ -1,8 +1,0 @@
-pyTelegramBotAPI>=4.38.0
-flask
-waitress
-requests
-pycryptodome
-brotli
-urllib3
-aiohttp

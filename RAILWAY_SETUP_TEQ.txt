@@ -1,0 +1,30 @@
+TEQ'S CPM1 TELEGRAM PANEL — RAILWAY DEPLOYMENT
+
+Deploy the complete project folder as one Railway service.
+Start command: python bot.py
+
+This build runs Telegram long polling only. It does not start the Flask/Waitress
+website server and does not require dashboard_FIXED.html, login_FIXED.html,
+or owner.html. The former website API functions remain in bot.py and are
+called directly in-process by the Telegram panel so both interfaces use the
+same CPM1 backend logic.
+
+Required Railway Variables:
+  BOT_TOKEN = a new token generated with @BotFather
+  ADMIN_IDS = 8707329800
+  OWNER_ID = 8707329800
+  CPM1_FIREBASE_API_KEY = CPM1 Firebase Web API key (required by CPM1 backend)
+
+Optional Variables:
+  TEQ_DATA_DIR = /data (recommended when a Railway Volume is mounted at /data)
+  PAY_GCASH_NAME, PAY_GCASH, PAY_PAYPAL, PAY_OTHER, PAY_NOTE
+
+Use one running instance/replica because Telegram uses long polling. Attach a
+Railway Volume and set TEQ_DATA_DIR=/data so SQLite databases and job data
+survive restarts. Never commit BOT_TOKEN, API keys, or user credentials.
+
+CPM1 login uses the same cpm1_core.nuker.login and profile bootstrap used by
+the old /api/cpm_login route. Telegram CPM1 feature buttons invoke the same
+/api/action implementation in-process. Long-running website jobs are reported
+back to Telegram as completion messages. CPM2 source code is retained for
+compatibility but no CPM2 panel entry point is shown to users.
